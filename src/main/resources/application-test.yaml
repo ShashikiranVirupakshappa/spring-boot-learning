@@ -29,16 +29,34 @@ spring:
     port: 5672
     username: guest
     password: guest
+    listener:
+      simple:
+        default-requeue-rejected: true
+        retry:
+          enabled: true
+          initial-interval: 1000ms
+          max-attempts: 5
+          max-interval: 10000ms
+      type: simple
+
   kafka:
     #bootstrap-servers: localhost:9092      --- to run application in intellij enable this line
     bootstrap-servers: kafka:29092
     consumer:
       group-id: employee-group
+      
       auto-offset-reset: earliest
       key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
       value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
       properties:
         spring.json.trusted.packages: "*"
+  ssl:
+    bundle:
+
+
+
+
+
   cache:
     type: hazelcast
 

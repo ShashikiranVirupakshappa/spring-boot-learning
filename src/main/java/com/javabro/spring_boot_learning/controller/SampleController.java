@@ -47,12 +47,12 @@ public class SampleController {
     }
 
     @GetMapping("get2/{firstName}/{lastName}")
-    public String getPassedName(@PathVariable("firstName") String fName, @PathVariable("lastName") String lName) {
-        boolean flag = false;
+    public String getPassedName(@PathVariable("firstName") String fName, @PathVariable("lastName") String lName, @RequestParam("flag") boolean flag) {
         System.out.println(applicationContext);
         //flag = true;
-        if(flag)
-            throw new RuntimeException("error occurred");
+        if(!flag)
+            //throw new RuntimeException("error occurred");
+            rabbitTemplate.convertAndSend("testExchange", "sq", "");
 
         rabbitTemplate.convertAndSend("testExchange", "sq", fName+" "+lName);
 

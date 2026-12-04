@@ -18,6 +18,7 @@ public class RabbitMQConfig {
     @Bean
     public RabbitTemplate getRabbitMQTemplate(ConnectionFactory connectionFactory, MessageConverter jsonMessageConverter) {
         System.out.println("creating rabbitmqtemplate for asynchronous communication");
+        System.out.println("conectionFactory: "+connectionFactory.getClass().getName());
         RabbitTemplate rabbitTemplate = new RabbitTemplate(connectionFactory);
         rabbitTemplate.setMessageConverter(jsonMessageConverter);
         return rabbitTemplate;

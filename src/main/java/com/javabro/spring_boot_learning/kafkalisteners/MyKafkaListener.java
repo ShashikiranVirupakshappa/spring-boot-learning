@@ -12,7 +12,7 @@ public class MyKafkaListener {
 
     Logger logger = LoggerFactory.getLogger(MyKafkaListener.class);
 
-    @KafkaListener(topics = {"employee-topic"}, groupId = "employee-group")
+    @KafkaListener(topics = {"employee-topic"}, groupId = "employee-group", concurrency = "5")
     public void consumeKafkaEmployeeTopic(Employee employee) {
         logger.debug("received message in kafka-topic");
         System.out.println("message posted to the kafka employee topic is ===========> "+employee.getFirstName());
