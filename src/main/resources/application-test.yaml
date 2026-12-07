@@ -27,10 +27,15 @@ spring:
 
   rabbitmq:
     #host: localhost    --- to run application in intellij enable this line
-    host: rabbitmq
+    #host: rabbitmq    --- this is for single node rabbitmq cluster
     port: 5672
     username: guest
     password: guest
+    addresses:        # these below addresses are for the multi node rabbitmq cluster
+      - rabbitmq1:5672
+      - rabbitmq2:5672
+      - rabbitmq3:5672
+
 
   kafka:
     #bootstrap-servers: localhost:9092      --- to run application in intellij enable this line

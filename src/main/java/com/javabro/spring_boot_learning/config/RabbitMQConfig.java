@@ -37,6 +37,7 @@ public class RabbitMQConfig {
     @Bean
     public Queue sampleQueue() {
         return QueueBuilder.durable("sampleQueue")
+                .quorum()
                 .withArgument("x-dead-letter-exchange", "deadLetterExchange")
                 .withArgument("x-dead-letter-routing-key", "deadLetterRoutingKey")
                 .build();
@@ -45,6 +46,7 @@ public class RabbitMQConfig {
     @Bean
     public Queue employeeQueue() {
         return QueueBuilder.durable("employeeQueue")
+                .quorum()
                 .withArgument("x-dead-letter-exchange", "deadLetterExchange")
                 .withArgument("x-dead-letter-routing-key", "deadLetterEmployeeRoutingKey")
                 .build();
@@ -52,12 +54,12 @@ public class RabbitMQConfig {
 
     @Bean
     public Queue deadLetterQueue() {
-        return QueueBuilder.durable("deadLetterQueue").build();
+        return QueueBuilder.durable("deadLetterQueue").quorum().build();
     }
 
     @Bean
     public Queue deadLetterEmployeeQueue() {
-        return QueueBuilder.durable("deadLetterEmployeeQueue").build();
+        return QueueBuilder.durable("deadLetterEmployeeQueue").quorum().build();
     }
 
     @Bean
