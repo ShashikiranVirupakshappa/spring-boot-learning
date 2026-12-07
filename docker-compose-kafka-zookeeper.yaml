@@ -41,3 +41,4 @@ services:
       - '5672:5672'
       - '15672:15672'
       - '25672:25672'
+  # Use root/example as user/password credentials

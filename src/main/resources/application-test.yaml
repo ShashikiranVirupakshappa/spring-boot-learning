@@ -4,6 +4,8 @@ logging:
     root: DEBUG
     org.springframework.web: DEBUG
     com.example: TRACE
+    com.javabro: DEBUG
+
   file:
     name: logs/myapp.log
 spring:
@@ -29,15 +31,6 @@ spring:
     port: 5672
     username: guest
     password: guest
-    listener:
-      simple:
-        default-requeue-rejected: true
-        retry:
-          enabled: true
-          initial-interval: 1000ms
-          max-attempts: 5
-          max-interval: 10000ms
-      type: simple
 
   kafka:
     #bootstrap-servers: localhost:9092      --- to run application in intellij enable this line
@@ -50,12 +43,6 @@ spring:
       value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
       properties:
         spring.json.trusted.packages: "*"
-  ssl:
-    bundle:
-
-
-
-
 
   cache:
     type: hazelcast

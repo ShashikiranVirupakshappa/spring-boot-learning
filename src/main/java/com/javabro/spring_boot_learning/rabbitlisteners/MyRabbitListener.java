@@ -1,11 +1,13 @@
 package com.javabro.spring_boot_learning.rabbitlisteners;
 
 import com.javabro.spring_boot_learning.model.Employee;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.stereotype.Component;
 
 @Component
+@Slf4j
 public class MyRabbitListener {
 
     RabbitTemplate rabbitTemplate;
@@ -14,7 +16,7 @@ public class MyRabbitListener {
         this.rabbitTemplate = rabbitTemplate;
     }
 
-    @RabbitListener(queues = "sampleQueue")
+    @RabbitListener(queues = "sampleQueue", containerFactory = "sampleQueueListenerContainerFactory")
     public void consume(String message) {
         if(message.isBlank()) {
             /*if message is blank then below code will directly publish the message to deadLetterExchange and deadLetterQueue without retry
@@ -30,8 +32,20 @@ public class MyRabbitListener {
         System.out.println("message posted to the sampleQueue is ===========> "+message);
     }
 
-    @RabbitListener(queues = "employeeQueue")
+    @RabbitListener(queues = "employeeQueue", containerFactory = "employeeQueueListenerContainerFactory")
     public void consume(Employee employee) {
-        System.out.println("message posted to the employeeQueue is ===========> "+employee.getFirstName());
+        if(employee == null) {
+            log.debug("employee object is null");
+            throw new RuntimeException("employee object is null");
+        }
+        if(employee.getSalary() == null || employee.getSalary() < 0) {
+            log.debug("employee salary is null or salary is negative");
+            //rabbitTemplate.convertAndSend("deadLetterExchange", "deadLetterEmployeeRoutingKey", "employee salary is negative");
+            throw new RuntimeException("employee object is null");
+        }else if(employee.getDepartment() == null || (employee.getDepartment().getDepartmentCode() == null || employee.getDepartment().getDepartmentCode().isBlank()))
+            //rabbitTemplate.convertAndSend("deadLetterExchange", "deadLetterEmployeeRoutingKey", "employee is not assigned to department");
+            throw new RuntimeException("employee object is null");
+
+        log.debug("message posted to the employeeQueue is ===========> {}", employee.getFirstName());
     }
 }

@@ -53,8 +53,8 @@ public class SampleController {
         if(!flag)
             //throw new RuntimeException("error occurred");
             rabbitTemplate.convertAndSend("testExchange", "sq", "");
-
-        rabbitTemplate.convertAndSend("testExchange", "sq", fName+" "+lName);
+        else
+            rabbitTemplate.convertAndSend("testExchange", "sq", fName+" "+lName);
 
         return fName + " " + lName;
     }
