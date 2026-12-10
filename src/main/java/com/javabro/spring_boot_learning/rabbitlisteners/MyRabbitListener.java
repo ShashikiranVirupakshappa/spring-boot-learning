@@ -42,9 +42,11 @@ public class MyRabbitListener {
             log.debug("employee salary is null or salary is negative");
             //rabbitTemplate.convertAndSend("deadLetterExchange", "deadLetterEmployeeRoutingKey", "employee salary is negative");
             throw new RuntimeException("employee object is null");
-        }else if(employee.getDepartment() == null || (employee.getDepartment().getDepartmentCode() == null || employee.getDepartment().getDepartmentCode().isBlank()))
+        }else if(employee.getDepartment() == null || (employee.getDepartment().getDepartmentCode() == null || employee.getDepartment().getDepartmentCode().isBlank())) {
+            log.debug("employee department is null or employee department code is null or missing");
             //rabbitTemplate.convertAndSend("deadLetterExchange", "deadLetterEmployeeRoutingKey", "employee is not assigned to department");
             throw new RuntimeException("employee object is null");
+        }
 
         log.debug("message posted to the employeeQueue is ===========> {}", employee.getFirstName());
     }

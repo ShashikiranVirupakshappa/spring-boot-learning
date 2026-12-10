@@ -31,7 +31,7 @@ spring:
     port: 5672
     username: guest
     password: guest
-    addresses:        # these below addresses are for the multi node rabbitmq cluster
+    addresses:        # these below addresses are for the multi node rabbitmq cluster however this will not work across multiple independent clusters
       - rabbitmq1:5672
       - rabbitmq2:5672
       - rabbitmq3:5672
